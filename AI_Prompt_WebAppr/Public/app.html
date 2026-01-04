@@ -1,0 +1,483 @@
+<!-- 1.expand button Hide
+2.📊 Hide score details ♻️ Refine further🧹 Reset prompt (after optimizewd prompt buttom pressed pop up same goes for save button)
+2.right side pannel fix
+3.down animation 
+4.model ranking dono ka answer(optional)
+5.expand ke baaju me score table(98/100)
+5.login page design -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Enhanced Prompt Optimization</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ===== LEFT SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-circle">⚡</div>
+      <div class="sidebar-app-name">PromptCraft Studio</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="sidebar-item active" id="fixPromptNav">
+        <span class="sidebar-icon">🛠</span>
+        <span class="sidebar-label">Fix Prompt</span>
+      </button>
+
+      <button class="sidebar-item" id="historyBtn">
+        <span class="sidebar-icon">🕒</span>
+        <span class="sidebar-label">History</span>
+      </button>
+
+      <button class="sidebar-item" id="bookmarksBtn">
+        <span class="sidebar-icon">⭐</span>
+        <span class="sidebar-label">Bookmarks</span>
+      </button>
+
+      <button class="sidebar-item" id="dashboardNav">
+        <span class="sidebar-icon">📊</span>
+        <span class="sidebar-label">Dashboard</span>
+      </button>
+
+      <button class="sidebar-item" id="settingsNav">
+        <span class="sidebar-icon">⚙</span>
+        <span class="sidebar-label">Settings</span>
+      </button>
+
+      <button class="sidebar-item" id="helpNav">
+        <span class="sidebar-icon">❓</span>
+        <span class="sidebar-label">Help & Docs</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- ===== MAIN PANEL ===== -->
+  <main class="main-panel">
+    <div class="container">
+
+      <!-- Top bar: logo + user icon -->
+      <div class="top-bar">
+        <div class="app-title-left">
+          <span class="app-logo-circle">⚡</span>
+          <span class="app-name gradient-title">AI Enhanced Prompt Optimization</span>
+        </div>
+
+        <div class="top-right">
+          <button id="topLoginBtn" class="top-login-btn">Login / Sign in</button>
+
+          <!-- Logged-in state avatar -->
+          <div class="user-menu hidden" id="userMenu">
+            <button class="user-avatar-btn" id="userAvatarBtn" title="Account">
+              <span id="userAvatarLetter">U</span>
+            </button>
+            <div class="user-dropdown hidden" id="userDropdown">
+              <div class="user-dropdown-header">
+                <div class="user-dropdown-name" id="userDropdownName">User</div>
+                <div class="user-dropdown-email" id="userDropdownEmail">email@example.com</div>
+              </div>
+              <button class="user-dropdown-item danger" id="logoutBtn">Logout</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==== MAIN VIEWS WRAPPER ==== -->
+      <div id="mainViews">
+
+        <!-- ===== FIX PROMPT VIEW (default) ===== -->
+        <div id="fixPromptView">
+
+          <!-- main two-column layout -->
+          <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:flex-start;margin-top:6px;">
+
+            <!-- LEFT: prompt + models + optimized -->
+            <div>
+              <p class="subtitle">
+                Transform your ideas into powerful, precise AI prompts with real-time scoring and optimization
+              </p>
+
+              <!-- ORIGINAL PROMPT -->
+              <label for="rawPrompt">Original Prompt</label>
+              <textarea id="rawPrompt"
+                        placeholder="Example: Explain the impact of AI in education."></textarea>
+
+              <div style="display:flex;align-items:center;gap:10px;margin-top:4px;">
+                <button id="optimizeBtn">⚡Refine Prompts</button>
+                <p id="statusText" class="status">Waiting for input...</p>
+              </div>
+
+              <!-- Model ranking panel -->
+              <div class="models-panel">
+                <div class="models-header">
+                  <span class="models-title">Model Ranking</span>
+                  <span class="models-caption">Best optimized prompt is selected automatically.</span>
+                </div>
+
+                <div id="modelsList" class="models-list">
+                  <p class="models-empty">Run optimization to compare models.</p>
+                </div>
+              </div>
+
+              <!-- Use prompt + Save (hidden on start) -->
+              <div class="use-prompt-bar">
+                <button id="usePromptBtn" class="use-prompt-btn hidden-on-start">Use This Prompt</button>
+                <button id="saveBookmarkBtn" class="save-bookmark-btn hidden-on-start">⭐ Save</button>
+                <span id="copyStatus" class="copy-status"></span>
+              </div>
+
+              <!-- Prompt actions row (hidden on start) -->
+              <div class="prompt-actions-row hidden-on-start">
+                <button id="seeDetailsBtn" class="prompt-action-btn">
+                  📊 See score details
+                </button>
+                <button id="refineFurtherBtn" class="prompt-action-btn">
+                  ♻️ Refine further
+                </button>
+                <button id="resetPromptBtn" class="prompt-action-btn subtle">
+                  🧹 Reset prompt
+                </button>
+              </div>
+
+              <!-- OPTIMIZED PROMPT HEADER + TOGGLE (toggle hidden on start) -->
+              <h2 style="margin-top:10px; display:flex;justify-content:space-between;align-items:center;">
+                <span>✨ Your Optimized Prompt</span>
+                <button id="toggleOptimizedView" class="prompt-action-btn subtle hidden-on-start">Expand</button>
+              </h2>
+
+              <!-- OPTIMIZED PROMPT OUTPUT BOX -->
+              <div id="optimizedPrompt" class="optimized-output">
+                No output yet.
+              </div>
+            </div> <!-- /left column -->
+
+            <!-- RIGHT: analysis panel -->
+            <div>
+              <div class="analysis-panel">
+
+                <!-- Header -->
+                <div style="padding-bottom:10px;border-bottom:1px solid #111827;margin-bottom:12px;">
+                  <div style="font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;">
+                    <span>✔️</span>
+                    <span>Advanced Prompt Analysis</span>
+                  </div>
+                  <div style="font-size:11px;color:#9ca3af;margin-top:2px;">
+                    Real‑time scoring with AI‑powered insights
+                  </div>
+                </div>
+
+                <!-- MAIN CARD WRAPPER -->
+                <div class="analysis-main-card">
+
+                  <!-- Big score card -->
+                  <div style="
+                    border-radius:18px;
+                    padding:16px 12px 18px;
+                    background: radial-gradient(circle at top,#020617,#020617 65%,#000 100%);
+                    border:1px solid #111827;
+                    display:flex;
+                    flex-direction:column;
+                    align-items:center;
+                    margin-bottom:16px;">
+                    <span id="qualityScoreBadge" class="score-badge score-bad">–</span>
+
+                    <div id="qualityOverallText"
+                         style="margin-top:10px;font-size:12px;color:#9ca3af;text-align:center;max-width:220px;">
+                      Start typing to analyze your prompt.
+                    </div>
+                  </div>
+
+                  <!-- details wrapper (hidden by default) -->
+                  <div id="analysisDetails" class="analysis-details hidden">
+
+                    <!-- Quality labels title -->
+                    <div style="font-size:12px;font-weight:600;margin-bottom:6px;">Quality Labels</div>
+
+                    <div class="labels-row">
+                      <span id="labelCrystalClear" class="chip chip-grey">🎯 Crystal Clear</span>
+                      <span id="labelTooVague" class="chip chip-grey">⚠️ Too Vague</span>
+                      <span id="labelMissingContext" class="chip chip-grey">❌ Missing Context</span>
+                      <span id="labelToneDefined" class="chip chip-grey">🎨 Tone Defined</span>
+                      <span id="labelActionable" class="chip chip-grey">💡 Actionable</span>
+                    </div>
+
+                    <!-- WHY THIS WORKS -->
+                    <div class="why-works-card">
+                      <div class="why-header">
+                        <span class="dot-icon">💡</span>
+                        <span class="why-title">WHY THIS WORKS</span>
+                      </div>
+                      <p id="whyWorksText" class="why-text">
+                        You will see a brief explanation here describing what is strong or weak in your prompt.
+                      </p>
+                    </div>
+
+                    <!-- CORE METRICS -->
+                    <div class="core-metrics">
+                      <div class="metrics-title">CORE METRICS</div>
+
+                      <div class="metric-row" id="rowClarity">
+                        <div class="metric-left">
+                          <div class="metric-icon metric-icon-clarity">🎯</div>
+                          <span class="metric-label">Clarity Score</span>
+                        </div>
+                        <span id="metricClarity" class="metric-value">–</span>
+                      </div>
+
+                      <div class="metric-row" id="rowContext">
+                        <div class="metric-left">
+                          <div class="metric-icon metric-icon-context">📚</div>
+                          <span class="metric-label">Context Depth</span>
+                        </div>
+                        <span id="metricContext" class="metric-value">–</span>
+                      </div>
+
+                      <div class="metric-row" id="rowLength">
+                        <div class="metric-left">
+                          <div class="metric-icon metric-icon-length">📗</div>
+                          <span class="metric-label">Output Format</span>
+                        </div>
+                        <span id="metricLength" class="metric-value">–</span>
+                      </div>
+                    </div>
+                  </div> <!-- /analysisDetails -->
+
+                  <!-- SMART SUGGESTIONS -->
+                  <div id="suggestionsPanel" class="suggestions-panel hidden">
+                    <div class="suggestions-header">
+                      <div class="suggestions-title">
+                        <span class="dot-icon">✨</span>
+                        <span>Smart suggestions</span>
+                      </div>
+                      <button id="toggleSuggestionsBtn" type="button" class="suggestions-toggle-btn">
+                        Hide
+                      </button>
+                    </div>
+
+                    <p class="suggestions-caption">
+                      Click an enhancement to quickly improve your prompt. It will be added to the end of your original prompt.
+                    </p>
+
+                    <div id="suggestionsList" class="suggestions-list">
+                      <!-- filled by JS -->
+                    </div>
+
+                    <p class="suggestions-credit-note">
+                      Each enhancement updates the original prompt. You can refine multiple times.
+                    </p>
+                  </div>
+                </div> <!-- /analysis-main-card -->
+
+                <!-- Use Prompt modal -->
+                <div id="usePromptModal" class="use-modal hidden">
+                  <div class="use-modal-content">
+                    <h3>Select AI Platform</h3>
+                    <p class="use-modal-text">
+                      The optimized prompt will be copied to your clipboard. Choose where you
+                      want to open it and paste.
+                    </p>
+                    <div class="use-modal-actions">
+                      <button id="openChatGPT" class="platform-btn">Open ChatGPT</button>
+                      <button id="openGemini" class="platform-btn">Open Gemini</button>
+                    </div>
+                    <button id="closeUseModal" class="close-modal-btn">Close</button>
+                  </div>
+                </div>
+
+                <!-- History modal -->
+                <div id="historyModal" class="use-modal hidden">
+                  <div class="use-modal-content">
+                    <h3>Recent Prompts (Last 5)</h3>
+                    <p class="use-modal-text">
+                      Click on a prompt to load it back into the editor.
+                    </p>
+                    <div id="historyList"
+                         style="max-height:220px; overflow-y:auto; font-size:12px;"></div>
+                    <button id="closeHistoryModal" class="close-modal-btn">Close</button>
+                  </div>
+                </div>
+
+                <!-- Bookmarks modal -->
+                <div id="bookmarksModal" class="use-modal hidden">
+                  <div class="use-modal-content">
+                    <h3>Saved Bookmarks</h3>
+                    <p class="use-modal-text">
+                      Click a bookmark to load it. Use copy to send to any AI.
+                    </p>
+                    <div id="bookmarksList"
+                         style="max-height:220px; overflow-y:auto; font-size:12px;"></div>
+                    <button id="closeBookmarksModal" class="close-modal-btn">Close</button>
+                  </div>
+                </div>
+
+              </div> <!-- /analysis-panel -->
+            </div> <!-- /right column -->
+
+          </div> <!-- /grid -->
+        </div> <!-- /fixPromptView -->
+
+        <!-- ===== DASHBOARD VIEW ===== -->
+        <div id="dashboardView" class="hidden">
+          <div class="dashboard-wrapper">
+            <h2 class="dashboard-title">Usage Dashboard</h2>
+            <p class="dashboard-subtitle">
+              Quick overview of your prompt activity and quality trends.
+            </p>
+
+            <div class="dashboard-cards">
+              <div class="dashboard-card">
+                <div class="dashboard-card-label">Total prompts optimized</div>
+                <div id="dashTotalPrompts" class="dashboard-card-value">0</div>
+              </div>
+
+              <div class="dashboard-card">
+                <div class="dashboard-card-label">Average quality score</div>
+                <div id="dashAvgScore" class="dashboard-card-value">–</div>
+              </div>
+
+              <div class="dashboard-card">
+                <div class="dashboard-card-label">Bookmarks saved</div>
+                <div id="dashBookmarksCount" class="dashboard-card-value">0</div>
+              </div>
+            </div>
+
+            <div class="dashboard-list-section">
+              <div class="dashboard-list-header">
+                <span>Recent prompts</span>
+                <span class="dashboard-list-caption">(Last 5 from history)</span>
+              </div>
+              <div id="dashRecentList" class="dashboard-recent-list">
+                <p class="dashboard-empty">No prompts yet. Optimize something to see stats here.</p>
+              </div>
+            </div>
+          </div>
+        </div> <!-- /dashboardView -->
+
+        <!-- ===== SETTINGS VIEW ===== -->
+        <div id="settingsView" class="hidden">
+          <div class="settings-wrapper">
+            <h2 class="settings-title">Settings</h2>
+            <p class="settings-subtitle">
+              Customize how PromptCraft behaves on your device.
+            </p>
+
+            <div class="settings-section">
+              <h3 class="settings-section-title">General</h3>
+
+              <label class="settings-row">
+                <div>
+                  <div class="settings-label">Live analysis</div>
+                  <div class="settings-help">
+                    When enabled, quality analysis runs automatically while typing.
+                  </div>
+                </div>
+                <input type="checkbox" id="setLiveAnalysisToggle">
+              </label>
+
+              <label class="settings-row">
+                <div>
+                  <div class="settings-label">History limit</div>
+                  <div class="settings-help">
+                    Maximum prompts to keep in history.
+                  </div>
+                </div>
+                <select id="setHistoryLimit">
+                  <option value="20">20</option>
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                </select>
+              </label>
+
+              <label class="settings-row">
+                <div>
+                  <div class="settings-label">Bookmarks limit</div>
+                  <div class="settings-help">
+                    Maximum optimized prompts to keep as bookmarks.
+                  </div>
+                </div>
+                <select id="setBookmarksLimit">
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                  <option value="200">200</option>
+                </select>
+              </label>
+            </div>
+
+            <p class="settings-footnote">
+              Settings are stored locally in your browser and do not sync across devices.
+            </p>
+          </div>
+        </div> <!-- /settingsView -->
+
+        <!-- ===== HELP & DOCS VIEW ===== -->
+        <div id="helpView" class="hidden">
+          <div class="help-wrapper">
+            <h2 class="help-title">Help & Docs</h2>
+            <p class="help-subtitle">
+              Quick guide to get the most value from PromptCraft Studio.
+            </p>
+
+            <div class="help-section">
+              <h3 class="help-section-title">1. Fix Prompt</h3>
+              <ul class="help-list">
+                <li>Type your original prompt in the “Original Prompt” box.</li>
+                <li>Click “⚡Refine Prompts” to generate an optimized version.</li>
+                <li>Use “Use This Prompt” to copy it and open ChatGPT or Gemini.</li>
+              </ul>
+            </div>
+
+            <div class="help-section">
+              <h3 class="help-section-title">2. Live Analysis</h3>
+              <ul class="help-list">
+                <li>Quality score shows overall strength of your prompt.</li>
+                <li>Labels like “Crystal Clear” or “Too Vague” highlight issues.</li>
+                <li>Core metrics track clarity, context depth, and output format.</li>
+              </ul>
+            </div>
+
+            <div class="help-section">
+              <h3 class="help-section-title">3. History & Bookmarks</h3>
+              <ul class="help-list">
+                <li>History keeps recent optimized prompts and their analysis.</li>
+                <li>Bookmarks save only the best prompts you want to reuse.</li>
+                <li>Open them from the sidebar or via the buttons on top‑right.</li>
+              </ul>
+            </div>
+
+            <div class="help-section">
+              <h3 class="help-section-title">4. Dashboard</h3>
+              <ul class="help-list">
+                <li>Shows total prompts, average quality score, and bookmarks count.</li>
+                <li>Recent prompts list lets you quickly reload past work.</li>
+              </ul>
+            </div>
+
+            <div class="help-section">
+              <h3 class="help-section-title">Example prompts</h3>
+              <ul class="help-list">
+                <li>“Explain the impact of AI in education for a non‑technical audience in 500 words.”</li>
+                <li>“Act as a senior React developer. Review this code and suggest improvements.”</li>
+                <li>“Generate 5 startup ideas in fintech targeted at Indian college students.”</li>
+                <li>“Create a detailed study plan to learn full‑stack JavaScript in 3 months.”</li>
+              </ul>
+            </div>
+
+            <p class="help-footnote">
+              Tip: Add clear goal, audience, format, and constraints to get higher‑quality AI responses.
+            </p>
+          </div>
+        </div> <!-- /helpView -->
+
+      </div> <!-- /mainViews -->
+
+    </div> <!-- /container -->
+  </main>
+
+</div> <!-- /app-shell -->
+
+<script src="app.js"></script>
+</body>
+</html>
